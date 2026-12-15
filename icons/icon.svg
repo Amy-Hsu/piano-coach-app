@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Piano Coach app icon. Everything sits inside the centre circle (radius 204) so Android's round masks don't cut it. -->
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.32" r="0.85">
+      <stop offset="0" stop-color="#4a3aa8"/>
+      <stop offset="0.6" stop-color="#241b58"/>
+      <stop offset="1" stop-color="#140f2e"/>
+    </radialGradient>
+    <linearGradient id="rainbow" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#ff4d4d"/><stop offset="0.17" stop-color="#ff9f1c"/><stop offset="0.33" stop-color="#ffe14d"/>
+      <stop offset="0.5" stop-color="#6fdc6f"/><stop offset="0.67" stop-color="#33c6ff"/><stop offset="0.83" stop-color="#7a6bff"/><stop offset="1" stop-color="#ff5fd1"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- sparkles -->
+  <g fill="#fff8ee">
+    <path d="M196 96 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z" opacity="0.9"/>
+    <path d="M318 78 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" opacity="0.75"/>
+    <circle cx="290" cy="150" r="4" opacity="0.6"/>
+    <circle cx="160" cy="200" r="3" opacity="0.5"/>
+  </g>
+  <!-- falling notes (C red, E yellow, G blue) -->
+  <rect x="120" y="124" width="44" height="58" rx="13" fill="#ff4d4d"/>
+  <rect x="234" y="166" width="44" height="78" rx="13" fill="#ffe14d"/>
+  <rect x="348" y="118" width="44" height="80" rx="13" fill="#33c6ff"/>
+  <rect x="126" y="130" width="32" height="12" rx="6" fill="url(#shine)"/>
+  <rect x="240" y="172" width="32" height="12" rx="6" fill="url(#shine)"/>
+  <rect x="354" y="124" width="32" height="12" rx="6" fill="url(#shine)"/>
+  <!-- rainbow line where notes meet the keys -->
+  <rect x="112" y="252" width="288" height="12" rx="6" fill="url(#rainbow)"/>
+  <!-- white keys C D E F G -->
+  <g fill="#fffaf0">
+    <rect x="116" y="270" width="52" height="130" rx="11"/>
+    <rect x="173" y="270" width="52" height="130" rx="11"/>
+    <rect x="230" y="270" width="52" height="130" rx="11"/>
+    <rect x="287" y="270" width="52" height="130" rx="11"/>
+    <rect x="344" y="270" width="52" height="130" rx="11"/>
+  </g>
+  <!-- the E key is being pressed: a glow -->
+  <rect x="230" y="270" width="52" height="130" rx="11" fill="#ffe14d" opacity="0.55"/>
+  <!-- black keys C# D# F# -->
+  <g fill="#211a3d">
+    <rect x="154.5" y="266" width="32" height="76" rx="7"/>
+    <rect x="211.5" y="266" width="32" height="76" rx="7"/>
+    <rect x="325.5" y="266" width="32" height="76" rx="7"/>
+  </g>
+  <!-- colour stickers -->
+  <g stroke="#1a1033" stroke-opacity="0.18" stroke-width="3">
+    <circle cx="142" cy="376" r="13" fill="#ff4d4d"/>
+    <circle cx="199" cy="376" r="13" fill="#ff9f1c"/>
+    <circle cx="256" cy="376" r="13" fill="#ffe14d"/>
+    <circle cx="313" cy="376" r="13" fill="#6fdc6f"/>
+    <circle cx="370" cy="376" r="13" fill="#33c6ff"/>
+  </g>
+</svg>

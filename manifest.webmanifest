@@ -1,0 +1,16 @@
+{
+  "name": "Piano Coach 鋼琴小教練",
+  "short_name": "Piano Coach",
+  "description": "Learn piano with falling colour notes. 跟著落下的彩色音符學彈鋼琴。",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#140f2e",
+  "theme_color": "#140f2e",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
