@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Piano Coach</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#140f2e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -235,7 +234,7 @@ const I18N={
   delFail:'Couldn’t delete it from your other devices yet.',storageFull:'Couldn’t save on this device (storage is full or blocked).',
   fsNo:'Full screen isn’t available here.',updateBrowser:'Please update your browser to write songs.',typeNote:'Type at least one note, for example C4 D4 E4.',
   midiNo:'Couldn’t connect a MIDI keyboard here. Tap or click the keys on the screen instead.',midiOk:'Keyboard connected ({n})',midiNone:'No keyboard found. Plug one in.',
-  syncLocal:'Songs you add are saved on this device.',syncConnecting:'Connecting to your Claude account…',syncSlow:'Can’t reach your Claude account right now, so songs are saved on this device for now.',
+  syncLocal:'Songs you add are saved on this device.',syncConnecting:'Connecting to your account…',syncSlow:'Can’t reach your account right now, so songs are saved on this device for now.',
   syncOn:'Your songs sync to your other devices. Only you can see them.',syncOff:'Song sync is off right now, so songs are saved on this device.',
   devIOS:'iPhone and iPad browsers can’t connect plug-in MIDI keyboards, so tap the keys on the screen.',
   devTouch:'If the keyboard is wider than your screen, swipe sideways over the falling notes to scroll it. It also follows the song by itself.',
@@ -274,7 +273,7 @@ const I18N={
   delFail:'暫時無法從你的其他裝置刪除。',storageFull:'無法存在這台裝置上（儲存空間已滿或被封鎖）。',
   fsNo:'這裡無法使用全螢幕。',updateBrowser:'請更新瀏覽器才能自己寫歌。',typeNote:'請至少輸入一個音符，例如 C4 D4 E4。',
   midiNo:'這裡無法連接 MIDI 鍵盤，請直接點螢幕上的琴鍵。',midiOk:'已連接鍵盤（{n}）',midiNone:'找不到鍵盤，請先插上。',
-  syncLocal:'你新增的歌曲會存在這台裝置上。',syncConnecting:'正在連線到你的 Claude 帳號…',syncSlow:'目前連不到你的 Claude 帳號，歌曲先存在這台裝置上。',
+  syncLocal:'你新增的歌曲會存在這台裝置上。',syncConnecting:'正在連線到你的帳號…',syncSlow:'目前連不到你的帳號，歌曲先存在這台裝置上。',
   syncOn:'你的歌曲會同步到你的其他裝置，只有你看得到。',syncOff:'歌曲同步目前關閉，歌曲會存在這台裝置上。',
   devIOS:'iPhone 和 iPad 的瀏覽器無法連接外接 MIDI 鍵盤，請直接點螢幕上的琴鍵。',
   devTouch:'如果琴鍵比螢幕寬，可以在落下的音符上左右滑動來捲動琴鍵，它也會自動跟著歌曲移動。',
@@ -404,7 +403,7 @@ function ask(msg){
 }
 function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-// ---------- Your songs: kept on this device, and synced through your Claude account when available ----------
+// ---------- Your songs: kept on this device, and synced through your account when the app runs from the private link ----------
 const STORE='pianoCoach.songs.v1';
 let mySongs=[];
 try{ mySongs=JSON.parse(localStorage.getItem(STORE)||'[]'); if(!Array.isArray(mySongs)) mySongs=[]; }catch(e){ mySongs=[]; }
@@ -423,12 +422,14 @@ function decodeSong(id,d){
     return {id,title:String(d.title||'Untitled').slice(0,200),tracks:d.tracks.map(x=>String(x).slice(0,60)),flats:!!d.flats,added:+d.added||0,notes,synced:true};
   }catch(e){ return null; }
 }
+// The private link lends the app a place to keep your songs in your account. The public page has none, so songs stay on each device.
+let storageHost=()=>null;
 async function startSync(){
   setSync('syncLocal');
   try{
-    const cl=window.claude; if(!cl||typeof cl.use!=='function') return;
-    const db=await cl.use('db'); if(!db) return;
-    const user=await cl.use('user'); if(!user) return;
+    const host=storageHost(); if(!host||typeof host.use!=='function') return;
+    const db=await host.use('db'); if(!db) return;
+    const user=await host.use('user'); if(!user) return;
     const uid=await user.id(); if(!uid) return;
     cloudCol=db.collection('data/users/'+uid);
     setSync('syncConnecting');
@@ -1062,7 +1063,7 @@ resize(); loadSong(BUILTIN[0]);
 requestAnimationFrame(frame);
 startSync();
 // web-app:start  Keep a copy on the device so the public web page opens fast and works without internet.
-// Not used inside Claude or when index.html is opened as a file; build-artifact.sh leaves this block out of artifact.html.
+// Not used in the private link or when index.html is opened as a file; build-artifact.sh leaves this block out of artifact.html.
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(()=>{});
 // web-app:end
 </script>

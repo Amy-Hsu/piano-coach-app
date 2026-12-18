@@ -1,6 +1,6 @@
 // Piano Coach: keeps a copy of the app on the device, so the public web page opens fast and works without internet.
-// publish.sh replaces 819f45d50e0f on every publish, so phones and tablets pick up the new files after an update.
-const CACHE = 'piano-coach-819f45d50e0f';
+// publish.sh replaces 527c98af6422 on every publish, so phones and tablets pick up the new files after an update.
+const CACHE = 'piano-coach-527c98af6422';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
