@@ -1,6 +1,6 @@
 // Piano Coach: keeps a copy of the app on the device, so the public web page opens fast and works without internet.
-// publish.sh replaces 73f2c4d8c2a1 on every publish, so phones and tablets pick up the new files after an update.
-const CACHE = 'piano-coach-73f2c4d8c2a1';
+// publish.sh replaces 14c70e92e2d4 on every publish, so phones and tablets pick up the new files after an update.
+const CACHE = 'piano-coach-14c70e92e2d4';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 // The two fonts come from another site. They are saved too, so the app looks the same without internet.
 // FONT_CSS must be the same address as the style sheet link in index.html (publish.sh checks this).
